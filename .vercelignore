@@ -1,0 +1,22 @@
+# Vercel ignore file
+.git
+.gitignore
+README.md
+README_IMPLEMENTATION.md
+IMPLEMENTATION_GUIDE.md
+GOOGLE_AUTH.md
+PROJECT_COMPLETE_BUTTON.md
+UI_LAYOUT_FIXES.md
+SIDEBAR_PROFILE_HEADER.md
+TEAM_COORDINATION.md
+yashika.md
+vishal.md
+vivek.md
+node_modules
+package.json
+package-lock.json
+vercel.json
+.vercelignore
+*.log
+.DS_Store
+Thumbs.db

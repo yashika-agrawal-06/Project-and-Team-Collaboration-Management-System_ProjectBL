@@ -1,0 +1,20 @@
+{
+  "name": "collabhub",
+  "version": "1.0.0",
+  "description": "Project & Team Collaboration Management System - CollabHub",
+  "scripts": {
+    "dev": "npx serve -l 5500",
+    "start": "npx serve -l 5500"
+  },
+  "keywords": [
+    "collaboration",
+    "project-management",
+    "team-management",
+    "kanban"
+  ],
+  "author": "Yashika Agrawal, Vishal, Vivek Prasad",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}
