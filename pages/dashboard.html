@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | CollabHub</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/modal.css">
+</head>
+<body>
+  <header class="navbar" id="main-navbar">
+    <button class="navbar__toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-sidebar">&#9776;</button>
+    <a href="dashboard.html" class="navbar__brand">CollabHub</a>
+    <nav class="navbar__nav" role="navigation" aria-label="Main navigation">
+      <a href="dashboard.html" class="navbar__link navbar__link--active">Dashboard</a>
+      <a href="kanban.html" class="navbar__link">Task Board</a>
+      <a href="team.html" class="navbar__link">Team</a>
+      <a href="settings.html" class="navbar__link">Settings</a>
+    </nav>
+    <button class="navbar__profile" type="button" aria-label="Profile menu">Yashika</button>
+  </header>
+
+  <!-- Mobile drawer -->
+  <aside class="sidebar" id="mobile-sidebar" aria-label="Mobile navigation">
+    <ul class="sidebar__list">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="kanban.html">Task Board</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="settings.html">Settings</a></li>
+      <li><a href="index.html" data-google-signout>Sign out</a></li>
+    </ul>
+  </aside>
+  <div class="sidebar__overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <main class="dashboard" role="main">
+    <section class="dashboard-grid">
+      <article class="card"><h3>Active Projects</h3><p class="stat" id="project-count">0</p></article>
+      <article class="card"><h3>Completed Projects</h3><p class="stat" id="completed-count">0</p></article>
+      <article class="card"><h3>Pending Tasks</h3><p class="stat" id="pending-count">0</p></article>
+      <article class="card"><h3>Team Members</h3><p class="stat" id="team-count">0</p></article>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Projects</h2>
+        <button class="btn btn--primary" data-modal-open="project-modal">+ New Project</button>
+      </div>
+      <div class="project-grid" id="project-list"></div>
+    </section>
+
+    <section>
+      <h2>Recent Tasks</h2>
+      <ul class="task-list" id="recent-tasks"></ul>
+    </section>
+  </main>
+
+  <div class="modal" id="task-modal">
+    <div class="modal__box">
+      <div class="modal__header">
+        <h3>Task Details</h3>
+        <button class="modal__close" data-modal-close aria-label="Close">&times;</button>
+      </div>
+      <p><strong>Title:</strong> <span id="detail-title"></span></p>
+      <p><strong>Status:</strong> <span id="detail-status"></span></p>
+      <p><strong>Priority:</strong> <span id="detail-priority"></span></p>
+    </div>
+  </div>
+
+  <div class="modal" id="project-modal">
+    <div class="modal__box">
+      <div class="modal__header">
+        <h3>New Project</h3>
+        <button class="modal__close" data-modal-close aria-label="Close">&times;</button>
+      </div>
+      <form id="project-form" novalidate>
+        <div class="form-field">
+          <label for="project-name">Project Name</label>
+          <input type="text" id="project-name" placeholder="e.g. Mobile App">
+          <span id="project-error" class="form-error"></span>
+        </div>
+        <div class="form-field">
+          <label for="project-progress">Progress (%)</label>
+          <input type="number" id="project-progress" min="0" max="100" value="0">
+        </div>
+        <button type="submit" class="btn btn--primary">Add Project</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 CollabHub — GLA University Project</p>
+  </footer>
+
+  <script src="../js/nav-toggle.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/modal.js"></script>
+  <script src="../js/projects.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>
