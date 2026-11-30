@@ -87,8 +87,8 @@ function handleCredentialResponse(response) {
   localStorage.setItem('cb_user_email', profile.email);
   localStorage.setItem('cb_user_picture', profile.picture || '');
 
-  if (typeof renderProfileDisplay === 'function') {
-    renderProfileDisplay();
+  if (typeof updateProfileDisplay === 'function') {
+    updateProfileDisplay();
   }
 
   window.location.href = 'dashboard.html';

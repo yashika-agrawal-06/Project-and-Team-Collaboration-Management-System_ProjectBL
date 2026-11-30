@@ -1,8 +1,6 @@
 var TASK_KEY = 'cb_tasks';
 var PROJECT_KEY = 'cb_projects';
 var TEAM_KEY = 'cb_team';
-var PROJECT_KEY = 'cb_projects';
-var TASK_KEY = 'cb_tasks';
 
 var DEFAULT_TASKS = [
   { id: 1, title: 'Design login page', priority: 'high', status: 'todo', dueDate: null, assigneeId: 1 },
@@ -20,15 +18,6 @@ var DEFAULT_TEAM = [
   { id: 1, name: 'Yashika Agrawal', role: 'Frontend Developer' },
   { id: 2, name: 'Vishal', role: 'Frontend Developer' },
   { id: 3, name: 'Vivek Prasad', role: 'Frontend Developer' }
-];
-var DEFAULT_PROJECTS = [
-  { id: 1, name: 'CollabHub Website', progress: 65, status: 'active' },
-  { id: 2, name: 'Mobile Prototype', progress: 100, status: 'completed' }
-];
-var DEFAULT_TASKS = [
-  { id: 1, title: 'Create dashboard wireframe', priority: 'high', status: 'todo' },
-  { id: 2, title: 'Review team page', priority: 'medium', status: 'progress' },
-  { id: 3, title: 'Test navigation', priority: 'low', status: 'done' }
 ];
 
 /**
@@ -133,6 +122,56 @@ function nextId(list) {
   return maxId + 1;
 }
 
+/**
+ * Get human-readable label for project status.
+ * @param {string} status - 'active' or 'completed'
+ * @returns {string}
+ */
+function getStatusLabel(status) {
+  return status === 'completed' ? 'Completed' : 'Active';
+}
+
+/**
+ * Get CSS class for project status badge.
+ * @param {string} status - 'active' or 'completed'
+ * @returns {string}
+ */
+function getStatusClass(status) {
+  return status === 'completed' ? 'status--completed' : 'status--active';
+}
+
+/**
+ * Migrate existing projects in localStorage to have status field.
+ * Runs on every load to ensure backward compatibility.
+ */
+function migrateProjects() {
+  var stored = localStorage.getItem(PROJECT_KEY);
+  if (stored) {
+    try {
+      var list = JSON.parse(stored);
+      var migrated = false;
+      for (var i = 0; i < list.length; i++) {
+        if (!list[i].hasOwnProperty('status')) {
+          list[i].status = list[i].progress >= 100 ? 'completed' : 'active';
+          migrated = true;
+        }
+        if (!list[i].hasOwnProperty('originalProgress')) {
+          list[i].originalProgress = list[i].progress;
+          migrated = true;
+        }
+      }
+      if (migrated) {
+        localStorage.setItem(PROJECT_KEY, JSON.stringify(list));
+      }
+    } catch (e) {
+      console.warn('Project migration failed:', e);
+    }
+  }
+}
+
+// Run migration immediately
+migrateProjects();
+
 function updateProfileDisplay() {
   var savedName = localStorage.getItem('cb_user_name');
   var savedPicture = localStorage.getItem('cb_user_picture');
@@ -152,6 +191,10 @@ function updateProfileDisplay() {
     span.className = 'username';
     span.textContent = savedName || 'User';
     el.appendChild(span);
+  }
+
+  if (typeof updateSidebarProfile === 'function') {
+    updateSidebarProfile();
   }
 }
 

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,7 +9,7 @@
 </head>
 <body>
   <header class="navbar" id="main-navbar">
-    <button class="navbar__toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-sidebar">&#9776;</button>
+    <button class="navbar__toggle" type="button" aria-label="Toggle menu" aria-controls="mobile-sidebar" aria-expanded="false">&#9776;</button>
     <a href="dashboard.html" class="navbar__brand">CollabHub</a>
     <nav class="navbar__nav" role="navigation" aria-label="Main navigation">
       <a href="dashboard.html" class="navbar__link">Dashboard</a>
@@ -18,18 +17,27 @@
       <a href="team.html" class="navbar__link navbar__link--active">Team</a>
       <a href="settings.html" class="navbar__link">Settings</a>
     </nav>
-    <button class="navbar__profile" type="button" aria-label="Profile menu">Yashika</button>
+    <button class="navbar__profile" type="button" aria-label="Profile menu">User</button>
   </header>
 
-  <!-- Mobile drawer -->
+  <!-- Mobile Sidebar Drawer -->
   <aside class="sidebar" id="mobile-sidebar" aria-label="Mobile navigation">
-    <ul class="sidebar__list">
-      <li><a href="dashboard.html">Dashboard</a></li>
-      <li><a href="kanban.html">Task Board</a></li>
-      <li><a href="team.html">Team</a></li>
-      <li><a href="settings.html">Settings</a></li>
-      <li><a href="index.html" data-google-signout>Sign out</a></li>
-    </ul>
+    <div class="sidebar__header">
+      <div class="sidebar__avatar" aria-hidden="true"></div>
+      <div class="sidebar__user">
+        <strong class="sidebar__name">User</strong>
+        <small class="sidebar__email"></small>
+      </div>
+    </div>
+    <nav class="sidebar__nav">
+      <ul class="sidebar__list">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="kanban.html">Task Board</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="index.html" data-google-signout>Sign out</a></li>
+      </ul>
+    </nav>
   </aside>
   <div class="sidebar__overlay" id="sidebar-overlay" aria-hidden="true"></div>
 
