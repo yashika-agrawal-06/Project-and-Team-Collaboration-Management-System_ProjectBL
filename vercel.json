@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "buildCommand": "echo 'Static site - no build needed'",
+  "buildCommand": "mkdir -p public && cp -r css js pages public/ && cp index.html public/ 2>/dev/null || true",
   "devCommand": "npx serve -l 5500",
   "installCommand": "echo 'No install needed'",
   "framework": null,
+  "outputDirectory": "public",
   "rewrites": [
     {
       "source": "/(.*)",
