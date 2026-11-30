@@ -4,7 +4,6 @@
   "devCommand": "npx serve -l 5500",
   "installCommand": "echo 'No install needed'",
   "framework": null,
-  "outputDirectory": ".",
   "rewrites": [
     {
       "source": "/(.*)",
